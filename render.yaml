@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: mental-health-nn-demo
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: ./web
