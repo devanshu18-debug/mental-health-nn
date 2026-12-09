@@ -4,6 +4,9 @@ A PyTorch deep learning project trained for **100 epochs** on a synthetic tabula
 
 > **Disclaimer:** All data and predictions in this repository are **synthetic and for educational demonstration only**. This is not a clinical or diagnostic tool.
 
+## Live Demo
+Try the [Mental Health NN educational demo on Render](https://mental-health-nn-demo.onrender.com/). The demo runs the model in your browser and does not send or save profile entries.
+
 ## Project Files
 - `mental_health_nn_colab.ipynb` — Self-contained notebook for Google Colab
 - `generate_dataset.py` — Generates `data/mental_health_dataset.csv` (2,500 samples, 12 features, 3 classes)
