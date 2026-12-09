@@ -2,5 +2,5 @@ services:
   - type: web
     name: mental-health-nn-demo
     runtime: static
-    buildCommand: ""
+    buildCommand: "echo static assets ready"
     staticPublishPath: ./web
