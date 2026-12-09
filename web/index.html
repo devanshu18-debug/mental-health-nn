@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f7f4">
+    <title>Mental Health NN · Educational Demo</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="./" aria-label="Mental Health NN home"><span class="mark">nn</span> Fieldnotes <span class="wordmark-divider">/</span> mental health model</a>
+        <span class="demo-pill"><span></span> Educational demo</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">A small neural network experiment</p>
+        <h1>Explore how lifestyle inputs move a <em>synthetic</em> risk score.</h1>
+        <p class="lede">This page runs the trained PyTorch network in your browser. Try the example profile or enter values to see the model’s three class scores.</p>
+      </section>
+
+      <section class="notice" aria-label="Important information">
+        <div class="notice-icon" aria-hidden="true">i</div>
+        <div>
+          <strong>For learning only — not a mental health assessment.</strong>
+          <p>The model was trained on generated data and predicts labels created from synthetic rules. Its results do not describe a real person’s mental health. Don’t use them for diagnosis or care decisions. Your entries are processed in this browser and aren’t sent to a server or saved.</p>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="card form-card" aria-labelledby="profile-heading">
+          <div class="card-heading">
+            <div>
+              <p class="step-label">01 <span>·</span> INPUTS</p>
+              <h2 id="profile-heading">Lifestyle profile</h2>
+            </div>
+            <button class="quiet-button" id="sample-button" type="button">Use sample</button>
+          </div>
+
+          <form id="profile-form">
+            <div class="field-grid">
+              <label class="field"><span>Age</span><span class="input-wrap"><input name="age" type="number" min="18" max="100" step="1" required><small>years</small></span></label>
+              <label class="field"><span>Sleep per night</span><span class="input-wrap"><input name="sleep_hours" type="number" min="0" max="24" step="0.1" required><small>hours</small></span></label>
+              <label class="field"><span>Sleep quality</span><span class="input-wrap"><input name="sleep_quality" type="number" min="1" max="10" step="1" required><small>/ 10</small></span></label>
+              <label class="field"><span>Work per week</span><span class="input-wrap"><input name="work_hours_per_week" type="number" min="0" max="100" step="0.5" required><small>hours</small></span></label>
+              <label class="field"><span>Stress level</span><span class="input-wrap"><input name="stress_level" type="number" min="1" max="10" step="1" required><small>/ 10</small></span></label>
+              <label class="field"><span>Active days</span><span class="input-wrap"><input name="physical_activity_days" type="number" min="0" max="7" step="1" required><small>per week</small></span></label>
+              <label class="field"><span>Screen time</span><span class="input-wrap"><input name="screen_time_hours" type="number" min="0" max="24" step="0.5" required><small>hours / day</small></span></label>
+              <label class="field"><span>Social support</span><span class="input-wrap"><input name="social_support_score" type="number" min="1" max="10" step="1" required><small>/ 10</small></span></label>
+              <label class="field"><span>Caffeine</span><span class="input-wrap"><input name="caffeine_cups_per_day" type="number" min="0" max="20" step="1" required><small>cups / day</small></span></label>
+              <label class="field"><span>Mood variability</span><span class="input-wrap"><input name="mood_variability" type="number" min="1" max="10" step="1" required><small>/ 10</small></span></label>
+              <label class="field"><span>Financial strain</span><span class="input-wrap"><input name="financial_strain" type="number" min="1" max="10" step="1" required><small>/ 10</small></span></label>
+              <label class="field"><span>Mindfulness practice</span><span class="input-wrap"><input name="mindfulness_minutes_per_day" type="number" min="0" max="240" step="1" required><small>minutes / day</small></span></label>
+            </div>
+            <div class="form-footer">
+              <p>All 12 values are required. This demo doesn’t store a profile.</p>
+              <button class="primary-button" type="submit">Estimate demo category <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="card result-card" aria-labelledby="result-heading" aria-live="polite">
+          <p class="step-label">02 <span>·</span> MODEL OUTPUT</p>
+          <h2 id="result-heading">Class scores</h2>
+          <div id="result-placeholder" class="result-placeholder">
+            <div class="spark" aria-hidden="true">✳</div>
+            <p>Enter a profile to see the model’s class scores.</p>
+          </div>
+          <div id="result-content" class="result-content" hidden>
+            <p class="prediction-label">Highest model score</p>
+            <p id="prediction-name" class="prediction-name"></p>
+            <p class="scores-title">Relative class scores</p>
+            <div id="score-list" class="score-list"></div>
+            <p class="score-footnote">Softmax scores from a synthetic demonstration model. These are not probabilities of a health condition.</p>
+          </div>
+          <p id="model-status" class="model-status" role="status">Loading model weights…</p>
+        </aside>
+      </div>
+
+      <footer class="page-footer">
+        <span>PyTorch MLP · 12 inputs · 3 output classes</span>
+        <a href="https://github.com/devanshu18-debug/mental-health-nn" target="_blank" rel="noreferrer">Project source on GitHub ↗</a>
+      </footer>
+    </main>
+  </body>
+</html>
